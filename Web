@@ -1,0 +1,398 @@
+import React, { useState, useEffect } from 'react';
+import { Github, Linkedin, Mail, Download, Code, GraduationCap, Award, Star, ChevronDown } from 'lucide-react';
+import { motion } from 'framer-motion';
+
+const App = () => {
+  const [activeSection, setActiveSection] = useState('home');
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  // Mock data for your skills and training
+  const skills = [
+    { name: 'JavaScript', level: 90, category: 'Programming' },
+    { name: 'React', level: 85, category: 'Frontend' },
+    { name: 'Node.js', level: 80, category: 'Backend' },
+    { name: 'Python', level: 75, category: 'Programming' },
+    { name: 'UI/UX Design', level: 70, category: 'Design' },
+    { name: 'Git & GitHub', level: 85, category: 'Tools' },
+  ];
+
+  const training = [
+    {
+      title: 'Full Stack Web Development',
+      institution: 'Tech Academy',
+      date: '2023 - 2024',
+      description: 'Comprehensive training in modern web technologies including React, Node.js, and database management.',
+      icon: <Code className="w-6 h-6" />
+    },
+    {
+      title: 'Advanced JavaScript',
+      institution: 'Code School',
+      date: '2023',
+      description: 'Deep dive into ES6+, asynchronous programming, and modern JavaScript patterns.',
+      icon: <GraduationCap className="w-6 h-6" />
+    },
+    {
+      title: 'UI/UX Design Fundamentals',
+      institution: 'Design Institute',
+      date: '2022',
+      description: 'Learned user-centered design principles, wireframing, and prototyping techniques.',
+      icon: <Award className="w-6 h-6" />
+    }
+  ];
+
+  const projects = [
+    {
+      title: 'E-commerce Platform',
+      description: 'Built a full-featured online shopping experience with React and Node.js',
+      tech: ['React', 'Node.js', 'MongoDB'],
+      link: '#'
+    },
+    {
+      title: 'Task Management App',
+      description: 'Productivity application with real-time collaboration features',
+      tech: ['React', 'Firebase', 'Tailwind CSS'],
+      link: '#'
+    },
+    {
+      title: 'Weather Dashboard',
+      description: 'Interactive weather application with location-based forecasts',
+      tech: ['JavaScript', 'API Integration', 'CSS3'],
+      link: '#'
+    }
+  ];
+
+  // Smooth scrolling effect
+  useEffect(() => {
+    const handleScroll = () => {
+      const sections = ['home', 'skills', 'training', 'projects', 'contact'];
+      const scrollPosition = window.scrollY + 100;
+
+      for (const section of sections) {
+        const element = document.getElementById(section);
+        if (element) {
+          const { offsetTop, offsetHeight } = element;
+          if (scrollPosition >= offsetTop && scrollPosition < offsetTop + offsetHeight) {
+            setActiveSection(section);
+            break;
+          }
+        }
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  const scrollToSection = (sectionId) => {
+    const element = document.getElementById(sectionId);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+      setIsMenuOpen(false);
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 text-white">
+      {/* Navigation */}
+      <nav className="fixed top-0 w-full bg-black/20 backdrop-blur-md z-50 border-b border-white/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center py-4">
+            <motion.div 
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              className="text-2xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent"
+            >
+              Your Name
+            </motion.div>
+            
+            {/* Desktop Navigation */}
+            <div className="hidden md:flex space-x-8">
+              {['Home', 'Skills', 'Training', 'Projects', 'Contact'].map((item) => (
+                <button
+                  key={item}
+                  onClick={() => scrollToSection(item.toLowerCase())}
+                  className={`transition-colors duration-200 hover:text-purple-300 ${
+                    activeSection === item.toLowerCase() ? 'text-purple-400' : 'text-gray-300'
+                  }`}
+                >
+                  {item}
+                </button>
+              ))}
+            </div>
+
+            {/* Mobile Menu Button */}
+            <button
+              className="md:hidden text-gray-300"
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+            >
+              <ChevronDown className={`w-6 h-6 transition-transform duration-200 ${isMenuOpen ? 'rotate-180' : ''}`} />
+            </button>
+          </div>
+
+          {/* Mobile Navigation */}
+          {isMenuOpen && (
+            <motion.div 
+              initial={{ opacity: 0, y: -20 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="md:hidden py-4 border-t border-white/10"
+            >
+              {['Home', 'Skills', 'Training', 'Projects', 'Contact'].map((item) => (
+                <button
+                  key={item}
+                  onClick={() => scrollToSection(item.toLowerCase())}
+                  className="block w-full text-left py-2 text-gray-300 hover:text-purple-300 transition-colors duration-200"
+                >
+                  {item}
+                </button>
+              ))}
+            </motion.div>
+          )}
+        </div>
+      </nav>
+
+      {/* Hero Section */}
+      <section id="home" className="min-h-screen flex items-center justify-center px-4 sm:px-6 lg:px-8">
+        <div className="max-w-4xl mx-auto text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+          >
+            <div className="w-32 h-32 mx-auto mb-8 rounded-full bg-gradient-to-r from-purple-500 to-pink-500 p-1">
+              <div className="w-full h-full rounded-full bg-slate-800 flex items-center justify-center">
+                <div className="bg-gray-200 border-2 border-dashed rounded-xl w-28 h-28" />
+              </div>
+            </div>
+            <h1 className="text-4xl sm:text-6xl font-bold mb-6 bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent">
+              Hi, I'm <span className="text-purple-400">Your Name</span>
+            </h1>
+            <p className="text-xl sm:text-2xl text-gray-300 mb-8 max-w-2xl mx-auto">
+              Passionate about creating exceptional digital experiences through clean code and innovative solutions.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <motion.button
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                className="bg-gradient-to-r from-purple-600 to-pink-600 px-8 py-3 rounded-lg font-semibold transition-all duration-200 hover:shadow-lg hover:shadow-purple-500/25"
+                onClick={() => scrollToSection('contact')}
+              >
+                Get In Touch
+              </motion.button>
+              <motion.button
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                className="border border-purple-500 px-8 py-3 rounded-lg font-semibold transition-all duration-200 hover:bg-purple-500/10"
+              >
+                <Download className="w-5 h-5 inline mr-2" />
+                Download CV
+              </motion.button>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Skills Section */}
+      <section id="skills" className="py-20 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
+            className="text-center mb-16"
+          >
+            <h2 className="text-3xl sm:text-4xl font-bold mb-4">My Skills</h2>
+            <p className="text-gray-400 max-w-2xl mx-auto">
+              I specialize in modern web technologies and continuously expand my expertise to deliver cutting-edge solutions.
+            </p>
+          </motion.div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {skills.map((skill, index) => (
+              <motion.div
+                key={skill.name}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: index * 0.1 }}
+                viewport={{ once: true }}
+                className="bg-white/5 backdrop-blur-sm rounded-xl p-6 border border-white/10 hover:border-purple-500/30 transition-all duration-300"
+              >
+                <div className="flex justify-between items-center mb-3">
+                  <h3 className="font-semibold text-lg">{skill.name}</h3>
+                  <span className="text-purple-400 text-sm">{skill.level}%</span>
+                </div>
+                <div className="w-full bg-gray-700 rounded-full h-2 mb-2">
+                  <div
+                    className="bg-gradient-to-r from-purple-500 to-pink-500 h-2 rounded-full transition-all duration-1000 ease-out"
+                    style={{ width: `${skill.level}%` }}
+                  ></div>
+                </div>
+                <span className="text-gray-400 text-sm">{skill.category}</span>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Training Section */}
+      <section id="training" className="py-20 px-4 sm:px-6 lg:px-8 bg-black/20">
+        <div className="max-w-7xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
+            className="text-center mb-16"
+          >
+            <h2 className="text-3xl sm:text-4xl font-bold mb-4">Education & Training</h2>
+            <p className="text-gray-400 max-w-2xl mx-auto">
+              My journey of continuous learning and professional development.
+            </p>
+          </motion.div>
+
+          <div className="space-y-8">
+            {training.map((item, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.6, delay: index * 0.2 }}
+                viewport={{ once: true }}
+                className="flex flex-col lg:flex-row items-center gap-8 bg-white/5 backdrop-blur-sm rounded-xl p-6 border border-white/10 hover:border-purple-500/30 transition-all duration-300"
+              >
+                <div className="flex-shrink-0 w-16 h-16 bg-gradient-to-r from-purple-600 to-pink-600 rounded-lg flex items-center justify-center text-white">
+                  {item.icon}
+                </div>
+                <div className="flex-1 text-center lg:text-left">
+                  <h3 className="text-xl font-bold mb-2">{item.title}</h3>
+                  <p className="text-purple-400 font-medium mb-2">{item.institution}</p>
+                  <p className="text-gray-400 mb-3">{item.date}</p>
+                  <p className="text-gray-300">{item.description}</p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Projects Section */}
+      <section id="projects" className="py-20 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
+            className="text-center mb-16"
+          >
+            <h2 className="text-3xl sm:text-4xl font-bold mb-4">Featured Projects</h2>
+            <p className="text-gray-400 max-w-2xl mx-auto">
+              A showcase of my recent work and accomplishments.
+            </p>
+          </motion.div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {projects.map((project, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: index * 0.1 }}
+                viewport={{ once: true }}
+                className="bg-white/5 backdrop-blur-sm rounded-xl overflow-hidden border border-white/10 hover:border-purple-500/30 transition-all duration-300 group"
+              >
+                <div className="h-48 bg-gradient-to-r from-purple-600/20 to-pink-600/20 flex items-center justify-center">
+                  <div className="bg-gray-200 border-2 border-dashed rounded-xl w-16 h-16" />
+                </div>
+                <div className="p-6">
+                  <h3 className="text-xl font-bold mb-2 group-hover:text-purple-400 transition-colors duration-200">
+                    {project.title}
+                  </h3>
+                  <p className="text-gray-400 mb-4">{project.description}</p>
+                  <div className="flex flex-wrap gap-2 mb-4">
+                    {project.tech.map((tech, techIndex) => (
+                      <span
+                        key={techIndex}
+                        className="px-3 py-1 bg-purple-600/20 text-purple-300 rounded-full text-sm"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                  <a
+                    href={project.link}
+                    className="text-purple-400 hover:text-purple-300 font-medium transition-colors duration-200"
+                  >
+                    View Project →
+                  </a>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Contact Section */}
+      <section id="contact" className="py-20 px-4 sm:px-6 lg:px-8 bg-black/20">
+        <div className="max-w-4xl mx-auto text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
+          >
+            <h2 className="text-3xl sm:text-4xl font-bold mb-6">Let's Work Together</h2>
+            <p className="text-gray-400 mb-8 max-w-2xl mx-auto">
+              I'm always interested in new opportunities and exciting projects. Feel free to reach out!
+            </p>
+            
+            <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
+              <motion.a
+                href="mailto:your.email@example.com"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                className="flex items-center justify-center gap-2 bg-gradient-to-r from-purple-600 to-pink-600 px-6 py-3 rounded-lg font-semibold transition-all duration-200 hover:shadow-lg hover:shadow-purple-500/25"
+              >
+                <Mail className="w-5 h-5" />
+                Email Me
+              </motion.a>
+              <motion.a
+                href="https://github.com/yourusername"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                className="flex items-center justify-center gap-2 border border-purple-500 px-6 py-3 rounded-lg font-semibold transition-all duration-200 hover:bg-purple-500/10"
+              >
+                <Github className="w-5 h-5" />
+                GitHub
+              </motion.a>
+              <motion.a
+                href="https://linkedin.com/in/yourprofile"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                className="flex items-center justify-center gap-2 border border-purple-500 px-6 py-3 rounded-lg font-semibold transition-all duration-200 hover:bg-purple-500/10"
+              >
+                <Linkedin className="w-5 h-5" />
+                LinkedIn
+              </motion.a>
+            </div>
+
+            <div className="text-gray-500 text-sm">
+              <p>Available for freelance work and full-time opportunities</p>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="py-8 px-4 sm:px-6 lg:px-8 border-t border-white/10">
+        <div className="max-w-7xl mx-auto text-center">
+          <p className="text-gray-500">
+            © 2024 Your Name. All rights reserved.
+          </p>
+        </div>
+      </footer>
+    </div>
+  );
+};
+
+export default App;
